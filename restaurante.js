@@ -71,11 +71,26 @@ let pedido1 = [];
 
 if(menuNumerado === 1){
     pedido1.push(menu[0]);
-}
-
+}else if(menuNumerado === 2){
+    pedido1.push(menu[1]);
+}else if(menuNumerado === 3){
+    pedido1.push(menu[2]);
+}else if(menuNumerado === 4){
+    pedido1.push(menu[3]);
 console.log(pedido1);
+}
 
 totalConIva = calcularCuenta(pedido1)
 
 console.log(`El valor total de tu pedido es ${totalConIva}`);
 
+
+function platosPorCategoria(menu, categoria) {
+    const platosFiltrados = menu.filter(plato => plato.categoria === categoria);
+    
+    return platosFiltrados;
+}
+
+let jugos = platosPorCategoria(menu, "jugo");
+
+console.log("Judos de el menú': ", jugos);
